@@ -1,0 +1,1139 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.text-blue {
+    color: blue;
+}
+
+/* topheader */
+
+#topheader {
+    background-color: #4989b0;
+    color: white;
+    text-align: center;
+    line-height: 40px;
+    font-weight: 500;
+    
+}
+
+/* topheader */
+/* header */
+header {
+    padding: 5px 50px;
+    display: flex;
+    justify-content: space-between;
+    line-height: 60px;
+    position: sticky;
+    left: 0;
+    top: 0;
+    right: 0;
+    z-index: 999;
+    background-color: white;
+    box-shadow: 0px 5px 10px gray;
+}
+
+header nav {
+    display: flex;
+}
+header nav #dropdown{
+    position: absolute;
+    background-color: white;
+    width: 380px;
+    
+    display: none;
+}
+header nav table{
+    width: 100%;
+}
+header nav #dropdown a{
+    padding-left: 10px;
+}
+header nav ul li {
+
+    display: inline-block;
+    padding: 0px 20px;
+}
+header nav ul li:hover #dropdown{
+  display: block;
+}
+header nav ul li:hover #dropdown a::after {
+    width: 0%;
+}
+header nav #dropdown a:hover{
+    background-color: #4989b0;
+    color: white;
+}
+header nav ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: block;
+    position: relative;
+    padding-inline: 5px;
+}
+
+header nav ul li:hover a {
+    color: #4989b0;
+
+}
+
+header nav ul li a::after {
+    content: '';
+    background-color: #4989b0;
+    width: 0%;
+    height: 2px;
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    transition: all 0.5s;
+}
+
+header nav ul li:hover a::after {
+    width: 100%;
+}
+
+header nav #nav-menu {
+    display: none;
+}
+
+#popup-menu {
+    width: 320px;
+    background-color: white;
+    padding: 40px 30px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    box-shadow: -3px 0px 5px gray;
+    /* display: none; */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: all 0.4s ease;
+}
+
+#popup-menu.active {
+    opacity: 1;
+    transform: translateX(0%);
+    visibility: visible;
+}
+
+#popup-menu ul li {
+    padding: 10px 15px;
+    border-bottom: 2px solid gray;
+
+}
+
+#popup-menu ul li:first-child {
+    border-top: 2px solid gray;
+}
+
+#popup-menu ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    transition: all;
+    display: block;
+    position: relative;
+    padding-inline: 5px;
+}
+
+#popup-menu ul li:hover a {
+    color: white;
+
+}
+
+#popup-menu ul li:hover {
+    background-color: #4989b0;
+}
+
+#popup-menu ul li:hover a::after {
+    width: 100%;
+}
+
+/* header */
+/* banner */
+#banner {
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+#banner .slide {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: 1;
+}
+
+#banner .slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+#banner .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#banner .slide-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #4989b0;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+    position: absolute;
+    top: 50%;
+    z-index: 99;
+    transition: all 0.14s;
+    border: 2px solid #4989b0;
+}
+
+#banner .slide-btn.prev {
+    left: 20px;
+}
+
+#banner .slide-btn.next {
+    right: 20px;
+}
+
+#banner .slide-btn:hover {
+    background-color: white;
+    border: 2px solid #4989b0;
+    color: #4989b0;
+}
+
+/* banner */
+/* course */
+#course {
+    padding: 50px 100px;
+}
+
+#course h2 {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#course .card-section {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 20px;
+}
+
+#course .card-section .card {
+    border: 1px solid gray;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    width: 100%;
+
+}
+
+#course .card-section .card img {
+    width: 100%;
+    /* height: 100%; */
+    object-fit: cover;
+    border-radius: 7px 7px 0px 0px;
+}
+
+#course .card-section .card .content {
+    padding: 10px 20px 20px 20px;
+
+}
+
+#course .card-section .card .content h4 {
+    font-size: 18px;
+    text-align: center;
+    font-weight: 550;
+    margin-bottom: 7px;
+}
+
+#course .card-section .card .content h4+p {
+    color: gray;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 50px;
+
+}
+
+#course .card-section .card .content h4+p+p {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#course .card-section .card .course-btn {
+    line-height: 40px;
+    display: block;
+    width: 100%;
+    border-radius: 5px;
+    background-color: #188d27;
+    color: white;
+    border: 2px solid #188d27;
+    font-size: 15px;
+
+}
+
+/* course */
+/* course-include */
+#course-include {
+    display: flex;
+    background-color: aquamarine;
+    height: 200px;
+
+
+}
+
+#course-include h3 {
+    font-size: 25px;
+    padding: 50px 100px;
+    color: rgb(23, 23, 173);
+    border-right: 5px solid rgb(245, 123, 143);
+}
+
+#course-include #right {
+    display: grid;
+    grid-template-columns: repeat(6, auto);
+    padding: 40px 25px 0px 25px
+}
+
+#course-include #col-1 {
+    text-align: center;
+}
+
+#course-include #col-2 {
+    text-align: center;
+}
+
+#course-include #col-3 {
+    text-align: center;
+}
+
+#course-include #col-4 {
+    text-align: center;
+}
+
+#course-include #col-5 {
+    text-align: center;
+}
+
+#course-include #col-6 {
+    text-align: center;
+}
+
+#course-include #col-1 button {
+    border-radius: 50%;
+    background-color: red;
+    width: 50px;
+    color: white;
+    height: 50px;
+    border: none;
+
+}
+
+#course-include #right #col-1 button:hover {
+    transform: scale(1.2);
+    transition: all 0.6s;
+}
+
+#course-include #right #col-2 button:hover {
+    transform: scale(1.2);
+    transition: all 0.6s;
+}
+
+#course-include #right #col-3 button:hover {
+    transform: scale(1.2);
+    transition: all 0.6s;
+}
+
+#course-include #right #col-4 button:hover {
+    transform: scale(1.2);
+    transition: all 0.6s;
+}
+
+#course-include #right #col-5 button:hover {
+    transform: scale(1.2);
+    transition: all 0.6s;
+}
+
+#course-include #right #col-6 button:hover {
+    transform: scale(1.2);
+    transition: all 0.6s;
+}
+
+#course-include #col-2 button {
+    border-radius: 50%;
+    background-color: pink;
+    width: 50px;
+    color: white;
+    height: 50px;
+    border: none;
+
+}
+
+#course-include #col-3 button {
+    border-radius: 50%;
+    background-color: gray;
+    width: 50px;
+    color: white;
+    height: 50px;
+    border: none;
+
+}
+
+#course-include #col-4 button {
+    border-radius: 50%;
+    background-color: yellow;
+    width: 50px;
+    color: white;
+    height: 50px;
+    border: none;
+
+}
+
+#course-include #col-5 button {
+    border-radius: 50%;
+    background-color: blue;
+    width: 50px;
+    color: white;
+    height: 50px;
+    border: none;
+
+}
+
+#course-include #col-6 button {
+    border-radius: 50%;
+    background-color: green;
+    width: 50px;
+    color: white;
+    height: 50px;
+    border: none;
+
+}
+
+/* course-include */
+/* who */
+#who {
+    background: url(../img/images.jpg);
+    width: 100%;
+    height: 630px;
+    background-size: cover;
+    position: relative;
+}
+
+#who img {
+    position: absolute;
+    bottom: 0;
+}
+
+#who ul {
+    color: white;
+    padding: 30px 50px;
+}
+
+#who ul h2 {
+    font-size: 60px;
+    padding-bottom: 20px;
+    padding-top: 30px;
+}
+
+#who ul h2 span {
+    color: orange;
+}
+
+#who ul li h3 {
+    padding-bottom: 30px;
+    font-size: 40px;
+}
+
+#who button {
+    width: 350px;
+    height: 60px;
+    border-radius: 40px;
+    border: none;
+    background-color: orange;
+    color: white;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+#who img {
+    padding: 20px 0px 0px 600px;
+}
+
+/* who */
+/* about-us */
+#about-us {
+    display: grid;
+    position: relative;
+    width: 100%;
+    height: 600px;
+}
+
+#about-us #left {
+    display: grid;
+    position: absolute;
+    padding: 40px;
+    width: 50%;
+    grid-template-columns: repeat(2, auto);
+}
+
+#about-us #left #box {
+    width: 200px;
+    padding-bottom: 30px;
+    margin: 30px;
+    font-size: 20px;
+    border: 2px solid gray;
+    text-align: center;
+    line-height: 40px;
+    padding-top: 30px;
+    height: 200px;
+    box-shadow: 2px 2px 5px gray;
+}
+
+#about-us #left #box:hover {
+    transform: translateY(-20px);
+    transition: all 0.8s ease-in-out;
+    background-color: rgb(55, 55, 235);
+    color: white;
+}
+
+#about-us #left #box button {
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
+    border: none;
+    color: blue;
+    background-color: rgb(127, 179, 224);
+    border-radius: 50%;
+}
+
+#about-us #right {
+    width: 50%;
+    float: right;
+    margin-top: 80px;
+    margin-left: 630px;
+    position: absolute;
+}
+
+#about-us #right h2 {
+    font-size: 40px;
+}
+
+#about-us #right h4 {
+    padding-top: 10px;
+    font-size: 25px;
+}
+
+#about-us #right p {
+    padding-top: 10px;
+    font-size: 15px;
+}
+
+#about-us #right button {
+    width: 270px;
+    margin-top: 10px;
+    background-color: blue;
+
+    color: white;
+    font-size: 18px;
+    height: 50px;
+}
+
+/* about-us */
+/* google */
+#google1 {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    /* padding-left: 100px; */
+    text-align: center;
+    width: 100%;
+    height: 300px;
+    padding-top: 100px;
+}
+
+#google1 #google img {
+    border-bottom: 2px solid goldenrod;
+}
+
+#google1 #facebook img {
+    border-bottom: 2px solid goldenrod;
+}
+
+#google1 #justdial img {
+    border-bottom: 2px solid goldenrod;
+}
+
+#google1 span {
+    color: goldenrod;
+}
+
+/* google */
+/* roadmap */
+#roadmap {
+    background-image: url(../img/roadMap-bg.svg);
+    width: 100%;
+    background-color: black;
+    height: 800px;
+    background-size: cover;
+}
+
+#roadmap #part {
+    display: grid;
+    padding-top: 200px;
+    grid-template-columns: repeat(6, auto);
+}
+
+#roadmap #part #part-1 {
+    width: 200px;
+    border-radius: 10px;
+    height: 300px;
+    /* top: 400px; */
+    background-color: white;
+    color: black;
+    position: relative;
+}
+
+#roadmap #part #part-1:hover {
+    background-color: rgb(75, 75, 240);
+    color: white;
+    transition: all 0.5s;
+}
+
+#roadmap #part #part-1 #part-1a {}
+
+#roadmap #part #part-1 #part-1a h2 {
+    float: left;
+    font-size: 17px;
+    padding: 20px;
+}
+
+#roadmap #part #part-1 #part-1a h1 {
+    float: right;
+    position: absolute;
+    top: 20px;
+    right: 5px;
+    font-size: 30px;
+}
+
+#roadmap #part #part-1 #part-1b {
+    font-size: 14px;
+    line-height: 40px;
+}
+
+#roadmap #part #part-2 {
+    width: 200px;
+    border-radius: 10px;
+    height: 300px;
+    top: 150px;
+    background-color: white;
+    color: black;
+    position: relative;
+}
+
+#roadmap #part #part-2:hover {
+    background-color: rgb(75, 75, 240);
+    color: white;
+    transition: all 0.5s;
+}
+
+#roadmap #part #part-2 #part-2a {}
+
+#roadmap #part #part-2 #part-2a h2 {
+    float: left;
+    font-size: 17px;
+    padding: 20px;
+}
+
+#roadmap #part #part-2 #part-2a h1 {
+    float: right;
+    position: absolute;
+    top: 20px;
+    right: 5px;
+    font-size: 30px;
+}
+
+#roadmap #part #part-2 #part-2b {
+    font-size: 14px;
+    line-height: 40px;
+}
+
+#roadmap #part #part-3 {
+    width: 200px;
+    border-radius: 10px;
+    height: 300px;
+    background-color: white;
+    color: black;
+    position: relative;
+}
+
+#roadmap #part #part-3:hover {
+    background-color: rgb(75, 75, 240);
+    color: white;
+    transition: all 0.5s;
+}
+
+#roadmap #part #part-3 #part-3a {}
+
+#roadmap #part #part-3 #part-3a h2 {
+    float: left;
+    font-size: 17px;
+    padding: 20px;
+}
+
+#roadmap #part #part-3 #part-3a h1 {
+    float: right;
+    position: absolute;
+    top: 20px;
+    right: 5px;
+    font-size: 30px;
+}
+
+#roadmap #part #part-3 #part-3b {
+    font-size: 14px;
+    line-height: 40px;
+}
+
+#roadmap #part #part-4 {
+    width: 200px;
+    border-radius: 10px;
+    height: 300px;
+    background-color: white;
+    color: black;
+    top: 150px;
+    position: relative;
+}
+
+#roadmap #part #part-4:hover {
+    background-color: rgb(75, 75, 240);
+    color: white;
+    transition: all 0.5s;
+}
+
+#roadmap #part #part-4 #part-4a {}
+
+#roadmap #part #part-4 #part-4a h2 {
+    float: left;
+    font-size: 17px;
+    padding: 20px;
+}
+
+#roadmap #part #part-4 #part-4a h1 {
+    float: right;
+    position: absolute;
+    top: 20px;
+    right: 5px;
+    font-size: 30px;
+}
+
+#roadmap #part #part-4 #part-4b {
+    font-size: 14px;
+    line-height: 40px;
+}
+
+#roadmap #part #part-5 {
+    width: 200px;
+    border-radius: 10px;
+    height: 300px;
+    background-color: white;
+    color: black;
+    position: relative;
+}
+
+#roadmap #part #part-5:hover {
+    background-color: rgb(75, 75, 240);
+    color: white;
+    transition: all 0.5s;
+}
+
+#roadmap #part #part-5 #part-5a {}
+
+#roadmap #part #part-5 #part-5a h2 {
+    float: left;
+    font-size: 17px;
+    padding: 20px;
+}
+
+#roadmap #part #part-5 #part-5a h1 {
+    float: right;
+    position: absolute;
+    top: 20px;
+    right: 5px;
+    font-size: 30px;
+}
+
+#roadmap #part #part-5 #part-5b {
+    font-size: 14px;
+    line-height: 40px;
+}
+
+#roadmap #part #part-6 {
+    width: 200px;
+    border-radius: 10px;
+    height: 300px;
+    background-color: white;
+    color: black;
+    top: 150px;
+    position: relative;
+}
+
+#roadmap #part #part-6:hover {
+    background-color: rgb(75, 75, 240);
+    color: white;
+    transition: all 0.5s;
+}
+
+#roadmap #part #part-6 #part-6a {}
+
+#roadmap #part #part-6 #part-6a h2 {
+    float: left;
+    font-size: 17px;
+    padding: 20px;
+}
+
+#roadmap #part #part-6 #part-6a h1 {
+    float: right;
+    position: absolute;
+    top: 20px;
+    right: 5px;
+    font-size: 30px;
+}
+
+#roadmap #part #part-6 #part-6b {
+    font-size: 14px;
+    line-height: 40px;
+}
+
+/* roadmap */
+/* why-choose*/
+#why-choose {
+    background-color: rgb(234, 234, 245);
+    padding: 40px 50px;
+    text-align: center;
+}
+
+#why-choose #text {
+    max-width: 750px;
+    margin: 0px auto 40px auto;
+}
+
+/* why-choose*/
+/* slider */
+.swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: white;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide #swiper h2 {
+    font-size: 20px;
+    padding: 15px 0px;
+}
+
+.swiper-slide #swiper p {
+    font-size: 15px;
+    line-height: 25px;
+    color: gray;
+    padding: 10px 25px;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.swiper-slide:hover {
+    transform: scale(1.05);
+    transition: all 0.3s ease-in-out;
+}
+
+.swiper-slide #swiper::after {
+    content: '';
+    background-color: #4989b0;
+    width: 0%;
+    height: 3px;
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    transition: all 0.5s;
+}
+
+.swiper-slide:hover #swiper::after {
+    width: 100%;
+}
+
+/* slider */
+/* benifit */
+#benifit {
+    padding: 50px 100px;
+    text-align: center;
+}
+
+#benifit h2 {
+    font-size: 30px;
+    color: rgb(49, 49, 197);
+}
+
+#benifit h2 span {
+    color: black;
+}
+
+#benifit p {
+    width: 800px;
+    margin: 20px auto;
+}
+
+#benifit #graph {
+
+    margin: 50px auto;
+    width: 1000px;
+    height: 350px;
+    box-shadow: 2px 2px 5px gray;
+    display: grid;
+    grid-template-columns: repeat(2, 50%);
+
+}
+
+#benifit #graph #graph-1 {
+    border-right: 2px solid black;
+    height: 90%;
+    margin-top: 10px;
+
+
+}
+
+#benifit #graph #right {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    padding: 60px 60px;
+
+
+}
+
+#benifit #graph #right h3 {
+    margin-top: 70px;
+    padding-left: 50px;
+}
+
+/* benifit */
+/* student swiper */
+.studentswiper {
+    width: 80%;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.studentswiper .swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 300px;
+    height: 300px;
+}
+
+.studentswiper .swiper-slide img {
+    display: block;
+    width: 100%;
+}
+
+/* student swiper */
+/* company */
+#company {
+    padding: 50px;
+    text-align: center;
+    background-color: #f8f9fa;
+}
+
+#company .scroll-container {
+    position: relative;
+    width: 100%;
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+}
+#company .scroll-container::before{
+    content: '';
+    width: 2%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 1;
+    background: linear-gradient(to right,rgba(10, 10, 10, 0.5),rgba(252, 250, 250, 0.5));
+
+}
+#company .scroll-container::after{
+    content: '';
+    width: 2%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    z-index: 1;
+    background: linear-gradient(to left,rgba(10, 10, 10, 0.5),rgba(252, 250, 250, 0.5));
+
+}
+
+#company .scroll-row {
+    display: flex;
+    width: calc(250px*10);
+    margin: 10px;
+    overflow: hidden;
+    animation: slide 3s linear infinite;
+}
+
+@keyframes slide{
+    0%{
+        transform: translateX(0);
+    }
+    100%{
+        transform: translateX(calc(-250px*2));
+    }
+}
+
+#company .scroll-container .scroll-row .scroll-box {
+    width: 180px;
+    height: 90px;
+    background-color: white;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 1px 1px 5px gray;
+}
+
+#company .scroll-container .scroll-row .scroll-box img {
+    object-fit: cover;
+    width: 100%;
+}
+
+/* company */
+/* bottom */
+#bottom{
+    background-color: #03032C;
+    height: 300px;
+    color: white;
+    text-align: center;
+    line-height: 30px;
+    position: relative;
+    padding-top: 50px;
+}
+#bottom ul{
+    padding: 10px 50px 10px 50px;
+    display: inline-block;
+}
+#bottom ul li :hover a{
+    background-color: white;
+}
+#bottom ul li a::after{
+    content: ;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+    position: absolute;
+}
+/* bottom */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* responsive */
+/* 992px */
+@media screen and (max-width:992px) {
+    header nav ul {
+        display: none;
+    }
+
+    header nav #nav-menu {
+        display: block;
+    }
+
+    #banner {
+        height: 400px;
+        /* display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    position: relative; */
+    }
+
+    #course .card-section {
+        display: grid;
+        grid-template-columns: auto auto;
+        gap: 15px;
+    }
+}
+
+/* 992px */
+/* 768px */
+@media screen and (max-width:768px) {
+    #banner {
+        height: 300px;
+    }
+
+    #course {
+        padding: 40px;
+    }
+}
+
+/* 768px */
+/* 500px */
+@media screen and (max-width:500px) {
+    #banner {
+        height: 200px;
+    }
+
+    #course .card-section {
+        display: grid;
+        grid-template-columns: repeat(1, auto);
+        gap: 10px;
+    }
+
+}
+
+/* 500px */
+/* responsive */
